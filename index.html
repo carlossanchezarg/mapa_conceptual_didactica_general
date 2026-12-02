@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa conceptual de Didáctica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: material de estudio para un coloquio oral
+   IDEA un mapa conceptual de pizarrón: idea central, ramas por unidad, flechas entre conceptos
+   PICTURE el mapa general (idea central + 4 unidades con sus autores) dibujado grande arriba
+   COLOUR blanco, tinta casi negra, un color por unidad: azul, verde, naranja, magenta
+   TYPE Lexend (títulos) + Source Sans 3 (texto)
+   LAYOUT laptop: título y mapa general a lo ancho, debajo 4 columnas de conceptos; teléfono: todo en una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101216);--ink:light-dark(#15171d,#eceef3);--soft:light-dark(#5b6070,#a5abba);--line:light-dark(#d9dce4,#2e333d);--panel:light-dark(#f4f5f8,#181b21);
+--u1:light-dark(#2448c8,#7f9bff);--u2:light-dark(#0b8558,#4fd3a0);--u3:light-dark(#c8580a,#ff9d57);--u4:light-dark(#b0156f,#ff74c3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+h2{font-size:clamp(22px,2.6vw,28px);font-weight:600}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);max-width:62ch;margin:10px 0 0}
+.note{font-size:14px;color:var(--soft);margin-top:6px}
+/* mapa general */
+.ov{position:relative;margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);grid-template-areas:"u1 . u2" ". c ." "u3 . u4";gap:28px 24px}
+.ov svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.core{grid-area:c;align-self:center;position:relative;z-index:1;background:var(--ink);color:var(--bg);border-radius:999px;padding:22px 20px;text-align:center;font-family:Lexend,sans-serif;font-weight:600;font-size:19px;line-height:1.2}
+.core small{display:block;font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:14px;opacity:.8;margin-top:6px}
+.unit{position:relative;z-index:1;background:var(--bg);border:2px solid var(--c);border-radius:14px;padding:16px 18px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.unit:hover,.unit:focus-visible{background:color-mix(in srgb,var(--c) 8%,var(--bg));outline:none}
+.unit .n{font:600 14px Lexend,sans-serif;color:var(--c)}
+.unit h3{font-size:19px;margin:4px 0 6px}
+.unit .q{margin:0 0 8px;color:var(--soft);font-size:15px}
+.unit .au{font-size:14px;font-weight:600}
+/* barra de autores */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-block:10px}
+.bar span{font-size:14px;color:var(--soft);margin-right:4px}
+.chip{font:600 14px "Source Sans 3",sans-serif;border:1.5px solid var(--c,var(--line));color:var(--ink);background:var(--bg);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:34px}
+.chip:hover{background:color-mix(in srgb,var(--c,var(--ink)) 10%,var(--bg))}
+.chip[aria-pressed=true]{background:var(--c,var(--ink));color:var(--bg)}
+.chip.clear{--c:var(--soft)}
+/* mapa detallado */
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px;align-items:start}
+.col h3{font-size:18px;color:var(--c);padding-bottom:8px;border-bottom:3px solid var(--c);scroll-margin-top:80px}
+.col h3 small{display:block;font:600 13px Lexend,sans-serif;color:var(--soft);margin-bottom:4px}
+.tree{list-style:none;margin:0;padding:14px 0 0 16px;border-left:2px solid color-mix(in srgb,var(--c) 45%,transparent);margin-left:8px;display:grid;gap:12px}
+.node{position:relative;background:var(--panel);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;cursor:pointer;transition:opacity .2s,border-color .2s}
+.node::before{content:"";position:absolute;left:-18px;top:22px;width:16px;border-top:2px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.node b{display:block;font-family:Lexend,sans-serif;font-weight:500;font-size:16px;line-height:1.25}
+.node p{margin:6px 0 8px;font-size:15px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:13px;font-weight:600;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:6px;padding:1px 7px}
+.node.dim{opacity:.28}
+.node.hit{border-color:var(--c);background:color-mix(in srgb,var(--c) 9%,var(--bg))}
+.node.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.node.link{border-color:var(--c);border-style:dashed}
+.links{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.node.sel .links{display:block}
+.links div{margin-top:6px}
+.links em{font-style:normal;font-weight:600;color:var(--lc)}
+/* conexiones */
+.conn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:20px}
+.cx{background:var(--panel);border-radius:12px;padding:14px 16px;cursor:pointer;border:1.5px solid transparent}
+.cx:hover{border-color:var(--line)}
+.cx .pair{font-family:Lexend,sans-serif;font-weight:500;font-size:15px;line-height:1.35}
+.cx .pair i{font-style:normal;color:var(--soft);padding:0 4px}
+.cx p{margin:6px 0 0;font-size:15px;color:var(--soft)}
+/* autobiografía */
+.bio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.bio div{border-top:4px solid var(--c);padding-top:10px}
+.bio h3{font-size:17px;color:var(--c);margin-bottom:6px}
+.bio ul{margin:0;padding-left:18px;font-size:15px}
+.bio li{margin-bottom:6px}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:1100px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.bio{grid-template-columns:1fr}}
+@media(max-width:600px){.ov{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"c c" "u1 u2" "u3 u4";gap:16px 12px}.unit{padding:12px}.unit h3{font-size:16px}.unit .q{font-size:14px}.cols{grid-template-columns:1fr}.core{border-radius:18px}}
+@media(max-width:400px){.ov{grid-template-columns:1fr;grid-template-areas:"c" "u1" "u2" "u3" "u4"}}
+@media(prefers-reduced-motion:reduce){.node{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<h1>Mapa conceptual de Didáctica</h1>
+<p class="lead">Las cuatro unidades para el coloquio, con el autor de cada concepto. Tocá un concepto para ver con qué se conecta, o un autor para encontrar sus ideas.</p>
+<div class="ov" id="ov"><svg id="ovs" aria-hidden="true"></svg>
+<div class="core">Enseñar para que comprendan<small>práctica intencional, situada y mejorable</small></div>
+</div>
+</div></header>
+
+<nav class="bar" aria-label="Filtrar por autor"><div class="wrap" id="authors"><span>Autores:</span></div></nav>
+
+<main>
+<section class="band"><div class="wrap">
+<h2>Cada unidad, concepto por concepto</h2>
+<div class="cols" id="cols"></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+<h2>Las conexiones que conviene poder explicar</h2>
+<p class="lead">Son los puentes entre unidades que suelen aparecer en un oral. Tocá una para marcarla en el mapa.</p>
+<div class="conn" id="conn"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Ganchos para la autobiografía escolar</h2>
+<p class="lead">Preguntas para unir tu historia como alumno con las unidades 1 a 3.</p>
+<div class="bio" id="bio"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Resumen armado a partir de la bibliografía conocida de cada autor: comparalo con tus apuntes y con los textos de la cursada. La unidad 5 (evaluación) no está incluida.</div></footer>
+
+<script>
+{
+const U=[
+{id:1,n:'Unidad 1',t:'La didáctica y la enseñanza',q:'¿Qué es enseñar y para qué sirve la didáctica?',c:[
+{id:'a',t:'La enseñanza como práctica social e intencional',d:'No es un acto técnico: está situada en una institución y en un contexto, y busca que alguien aprenda.',a:['Contreras']},
+{id:'b',t:'Relación ontológica, no causal, entre enseñar y aprender',d:'Enseñar no garantiza que se aprenda; la enseñanza tiene sentido en función del aprendizaje, pero no lo provoca mecánicamente.',a:['Contreras']},
+{id:'c',t:'Didáctica explicativa y proyectiva',d:'Describe y explica la enseñanza, y a la vez orienta cómo mejorarla: tiene dimensión normativa.',a:['Contreras','Camilloni']},
+{id:'d',t:'Por qué hace falta la didáctica',d:'Siempre se puede enseñar mejor; hay que revisar lo que en la escuela se da por natural.',a:['Camilloni']},
+{id:'e',t:'Didáctica general y didácticas específicas',d:'Las específicas (por disciplina, nivel o edad) y la general se necesitan y se complementan.',a:['Camilloni']},
+{id:'f',t:'Teorías implícitas del docente',d:'Todo docente enseña con ideas previas sobre qué es enseñar; la didáctica ayuda a hacerlas conscientes y discutirlas.',a:['Camilloni']}]},
+{id:2,n:'Unidad 2',t:'Comprensión y pensamiento',q:'¿Hacia dónde apunta la enseñanza?',c:[
+{id:'a',t:'Conocimiento frágil',d:'Olvidado, inerte, ingenuo y ritual: se repite pero no se usa. Va de la mano del pensamiento pobre.',a:['Perkins']},
+{id:'b',t:'Comprender es un desempeño flexible',d:'Comprender es poder hacer cosas con lo que se sabe: explicar, aplicar, dar ejemplos, relacionar.',a:['Perkins','Stone Wiske']},
+{id:'c',t:'Marco de la Enseñanza para la Comprensión',d:'Tópicos generativos, metas de comprensión, desempeños de comprensión y evaluación diagnóstica continua.',a:['Stone Wiske']},
+{id:'d',t:'Ciencia cognitiva en el aula',d:'Aprender requiere conocimientos previos, estrategias y metacognición: pensar sobre el propio pensamiento.',a:['Bruer']},
+{id:'e',t:'Hacer visible el pensamiento',d:'Rutinas de pensamiento y una cultura de aula donde pensar se nota y se valora.',a:['Ritchhart']}]},
+{id:3,n:'Unidad 3',t:'Currículum, evaluación y ESI',q:'¿Qué se enseña y cómo se valora?',c:[
+{id:'a',t:'El currículum no es neutral',d:'Es una selección cultural: decide qué saberes valen y cuáles quedan afuera.',a:['Gimeno Sacristán']},
+{id:'b',t:'Niveles del currículum',d:'Prescripto, presentado, moldeado por el docente, en acción, realizado y evaluado.',a:['Gimeno Sacristán']},
+{id:'c',t:'Evaluar para conocer, no para excluir',d:'La evaluación debe servir para aprender y no solo para calificar o seleccionar.',a:['Álvarez Méndez']},
+{id:'d',t:'Evaluación formativa y continua',d:'Acompaña el proceso y está al servicio de quien aprende, no solo al cierre.',a:['Álvarez Méndez']},
+{id:'e',t:'ESI transversal',d:'Atraviesa todo el currículum y la vida escolar: cuerpo, afectividad, derechos y equidad de género.',a:['González del Cerro']}]},
+{id:4,n:'Unidad 4',t:'Estrategias y aprendizaje',q:'¿Cómo se aprende y con qué estrategias?',c:[
+{id:'a',t:'Nueva cultura del aprendizaje',d:'Con exceso de información, la escuela tiene que enseñar a aprender y a organizar el conocimiento.',a:['Pozo']},
+{id:'b',t:'Teorías implícitas del aprendizaje',d:'Alumnos y docentes traen ideas sobre cómo se aprende; cambiarlas es parte del aprendizaje.',a:['Pozo']},
+{id:'c',t:'Descubrimiento, andamiaje y currículum en espiral',d:'Se vuelve sobre los temas con complejidad creciente, con un sostén que se retira de a poco.',a:['Bruner']},
+{id:'d',t:'Aprender ciencia es aprender a hablarla',d:'Critica el diálogo triádico: pregunta del docente, respuesta del alumno, evaluación.',a:['Lemke']},
+{id:'e',t:'El diálogo en la enseñanza',d:'El diálogo es una relación pedagógica genuina, no un interrogatorio.',a:['Burbules']},
+{id:'f',t:'Las estrategias como decisiones',d:'El docente decide cómo enseñar según qué quiere que aprendan; hay que diversificar.',a:['Anijovich']},
+{id:'g',t:'Método de casos',d:'Un caso real y preguntas críticas para analizar, debatir y tomar decisiones.',a:['Wassermann']},
+{id:'h',t:'Tecnologías con sentido pedagógico',d:'Integrarlas por lo que permiten aprender, no como accesorio.',a:['Ferrarelli','Sánchez Vera']},
+{id:'i',t:'Puntos de entrada a un tema',d:'Retoma a Gardner: narrativo, lógico-cuantitativo, fundacional, estético, experiencial y social.',a:['Sullivan']}]}];
+
+const L=[
+['1f','4b','Teorías implícitas en los dos lados','Camilloni habla de las del docente sobre enseñar; Pozo, de las de docentes y alumnos sobre aprender. Ambas hay que hacerlas visibles para cambiarlas.'],
+['1b','2b','Si enseñar no garantiza aprender, hay que diseñar desempeños','Como la relación no es causal, la EpC propone verificar la comprensión por lo que el alumno puede hacer.'],
+['2a','3b','Se aprende lo que se evalúa','El conocimiento ritual crece cuando el currículum evaluado premia repetir.'],
+['2c','3c','Evaluación al servicio del aprendizaje','La evaluación diagnóstica continua de la EpC coincide con evaluar para conocer de Álvarez Méndez.'],
+['4i','2c','Entrar por distintas puertas para comprender','Los puntos de entrada se usan dentro de la EpC para abordar un tópico generativo desde varios caminos.'],
+['4i','4f','Diversificar la entrada y la estrategia','Los puntos de entrada son una forma concreta de diversificar estrategias.'],
+['4d','4e','Del interrogatorio al diálogo','Lemke critica el diálogo triádico; Burbules propone un diálogo genuino.'],
+['4d','2e','Hacer visible el pensamiento al hablar','Hablar ciencia y usar rutinas de pensamiento muestran cómo piensa el alumno.'],
+['2d','4c','Andamiaje y metacognición','Bruner sostiene al alumno; Bruer apunta a que regule solo su propio pensamiento.'],
+['1a','3b','Del currículum prescripto al aula','La enseñanza es situada, por eso el currículum se transforma en acción.'],
+['2c','4g','El caso como tópico generativo','Un buen caso es un tópico generativo: conecta con la vida y abre muchos desempeños.']];
+
+const BIO=[
+[1,['¿Qué modelo de enseñanza viviste: transmisión, diálogo, descubrimiento?','¿Qué ideas sobre enseñar te dejó la escuela sin que te dieras cuenta? (Camilloni)','¿Hubo algo que te enseñaron y no aprendiste? (Contreras)']],
+[2,['¿Qué aprendiste de memoria y olvidaste rápido? (Perkins)','¿Qué tema comprendiste de verdad y qué lo hizo posible?','¿Qué te pedían hacer para demostrar que entendías? (Stone Wiske)']],
+[3,['¿Qué te enseñaban sin decirlo: orden, competencia, silencio? (Gimeno)','¿Cómo te evaluaban y para qué servía? (Álvarez Méndez)','¿Había ESI o se hablaba del cuerpo y las relaciones?']]];
+
+const col=u=>`var(--u${u})`;
+const byKey={};U.forEach(u=>u.c.forEach(c=>byKey[u.id+c.id]={...c,u:u.id}));
+const ov=document.getElementById('ov'),ovs=document.getElementById('ovs');
+ov.insertAdjacentHTML('beforeend',U.map(u=>`<button class="unit" style="--c:${col(u.id)};grid-area:u${u.id}" data-go="u${u.id}"><span class="n">${u.n}</span><h3>${u.t}</h3><p class="q">${u.q}</p><div class="au">${[...new Set(u.c.flatMap(c=>c.a))].join(' · ')}</div></button>`).join(''));
+const drawOv=()=>{const b=ov.getBoundingClientRect(),c=ov.querySelector('.core').getBoundingClientRect();const cx=c.left+c.width/2-b.left,cy=c.top+c.height/2-b.top;
+ovs.innerHTML=[...ov.querySelectorAll('.unit')].map((e,i)=>{const r=e.getBoundingClientRect();const x=r.left+r.width/2-b.left,y=r.top+r.height/2-b.top;return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${col(i+1)}" stroke-width="3" stroke-linecap="round"/>`}).join('')};
+const ro=new ResizeObserver(drawOv);ro.observe(ov);
+ov.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t)document.getElementById(t.dataset.go).scrollIntoView({behavior:'smooth'})});
+
+const linksOf=k=>L.filter(l=>l[0]===k||l[1]===k).map(l=>({o:l[0]===k?l[1]:l[0],t:l[2]}));
+document.getElementById('cols').innerHTML=U.map(u=>`<div class="col" style="--c:${col(u.id)}"><h3 id="u${u.id}"><small>${u.n}</small>${u.t}</h3><ul class="tree">${u.c.map(c=>{const k=u.id+c.id;return `<li class="node" data-k="${k}" data-a="${c.a.join('|')}" tabindex="0"><b>${c.t}</b><p>${c.d}</p><div class="tags">${c.a.map(a=>`<span class="tag">${a}</span>`).join('')}</div><div class="links">${linksOf(k).length?'Se conecta con:'+linksOf(k).map(x=>`<div style="--lc:${col(byKey[x.o].u)}"><em>${byKey[x.o].t}</em> (${byKey[x.o].a.join(', ')}): ${x.t.toLowerCase()}</div>`).join(''):'Sin conexiones marcadas con otras unidades.'}</div></li>`}).join('')}</ul></div>`).join('');
+
+const authors=[];U.forEach(u=>u.c.forEach(c=>c.a.forEach(a=>{if(!authors.find(x=>x.a===a))authors.push({a,u:u.id})})));
+document.getElementById('authors').insertAdjacentHTML('beforeend',authors.map(x=>`<button class="chip" style="--c:${col(x.u)}" data-a="${x.a}" aria-pressed="false">${x.a}</button>`).join('')+'<button class="chip clear" id="clr">Ver todo</button>');
+
+document.getElementById('conn').innerHTML=L.map((l,i)=>{const A=byKey[l[0]],B=byKey[l[1]];return `<div class="cx" data-i="${i}" tabindex="0"><div class="pair"><span style="color:${col(A.u)}">${A.a.join(', ')}</span><i>↔</i><span style="color:${col(B.u)}">${B.a.join(', ')}</span></div><div class="pair" style="margin-top:4px">${l[2]}</div><p>${l[3]}</p></div>`}).join('');
+document.getElementById('bio').innerHTML=BIO.map(b=>`<div style="--c:${col(b[0])}"><h3>${U[b[0]-1].n}: ${U[b[0]-1].t}</h3><ul>${b[1].map(q=>`<li>${q}</li>`).join('')}</ul></div>`).join('');
+
+const nodes=[...document.querySelectorAll('.node')];
+nodes.forEach(n=>n.style.setProperty('--c',col(byKey[n.dataset.k].u)));
+let S={a:null,k:null};
+const apply=()=>{nodes.forEach(n=>{n.classList.remove('dim','hit','sel','link');const k=n.dataset.k;
+if(S.k){const ln=linksOf(S.k).map(x=>x.o);if(k===S.k)n.classList.add('sel');else if(ln.includes(k))n.classList.add('link');else n.classList.add('dim')}
+else if(S.a){n.dataset.a.split('|').includes(S.a)?n.classList.add('hit'):n.classList.add('dim')}});
+document.querySelectorAll('.chip[data-a]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.a===S.a))};
+const pick=k=>{S={a:null,k:S.k===k?null:k};apply()};
+document.getElementById('cols').addEventListener('click',e=>{const n=e.target.closest('.node');if(n)pick(n.dataset.k)});
+document.getElementById('cols').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const n=e.target.closest('.node');if(n){e.preventDefault();pick(n.dataset.k)}}});
+document.getElementById('authors').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;S={k:null,a:c.id==='clr'||S.a===c.dataset.a?null:c.dataset.a};apply();if(S.a){const f=nodes.find(n=>n.classList.contains('hit'));if(f)f.scrollIntoView({behavior:'smooth',block:'center'})}});
+document.getElementById('conn').addEventListener('click',e=>{const c=e.target.closest('.cx');if(!c)return;const k=L[+c.dataset.i][0];S={a:null,k};apply();document.querySelector(`.node[data-k="${k}"]`).scrollIntoView({behavior:'smooth',block:'center'})});
+}
+</script>
+</body>
+</html>
