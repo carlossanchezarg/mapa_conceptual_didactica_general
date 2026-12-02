@@ -2,7 +2,7 @@
 
 Mapa conceptual interactivo de las unidades 1 a 4 de Didáctica General, para preparar el coloquio oral. Reúne los conceptos centrales de cada unidad, el autor de cada uno, las conexiones entre unidades y preguntas para relacionar la autobiografía escolar con la bibliografía.
 
-**Ver la página:** `https://<tu-usuario>.github.io/<nombre-del-repo>/`
+**Ver la página:** `https://carlossanchezarg.github.io/mapa_conceptual_didactica_general/`
 
 ## Qué contiene
 
