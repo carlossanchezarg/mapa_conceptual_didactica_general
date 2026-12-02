@@ -57,11 +57,3 @@ Usar IA para estudiar plantea la misma pregunta que recorre la materia: ¿esto a
 - [ ] Agregar ejemplos propios en los ganchos de la autobiografía.
 
 Si encontrás un error, abrí un *issue* o mandá un *pull request* que lo corrija. La idea es que el material mejore con la revisión del grupo.
-
-## Publicarlo en GitHub Pages
-
-1. Subí `index.html` y `README.md` a la raíz del repositorio.
-2. En **Settings → Pages**, elegí la rama `main` y la carpeta `/ (root)`.
-3. En unos minutos la página queda en `https://<tu-usuario>.github.io/<nombre-del-repo>/`.
-
-La página es un único archivo HTML, sin dependencias para instalar; solo carga las fuentes desde Google Fonts.
